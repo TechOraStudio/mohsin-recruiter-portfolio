@@ -31,6 +31,7 @@ import {
   StarIcon,
   SunIcon,
   TargetIcon,
+  LinkedInIcon,
   UserCheckIcon,
   WhatsAppIcon,
 } from './components/Icons'
@@ -73,6 +74,7 @@ const HERO_SPECIALTIES = [
 const UPWORK_PROFILE_URL = 'https://www.upwork.com/freelancers/~0120552d1de4c09f0e'
 const WHATSAPP_NUMBER = '923082428516'
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20Mohsin%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.`
+const LINKEDIN_URL = 'https://www.linkedin.com/in/mohsin-musheer-467766440'
 
 export default function App() {
   const [theme, setTheme] = useState('dark')
@@ -402,9 +404,9 @@ export default function App() {
                 <div>
                   <div className="stat-value-row">
                     <div className="stat-value">
-                      <AnimatedCounter end={89} suffix="%" duration={1150} />
+                      <AnimatedCounter end={100} suffix="%" duration={1150} />
                     </div>
-                    <JssGaugeSvg percent={89} />
+                    <JssGaugeSvg percent={100} />
                   </div>
                   <p className="stat-label">
                     Upwork Job Success Score backed by 5-star client feedback.
@@ -821,7 +823,7 @@ export default function App() {
                     rel="noreferrer"
                     className="upwork-link-btn"
                   >
-                    <span>View Verified Upwork Profile (89% JSS)</span>
+                    <span>View Verified Upwork Profile</span>
                     <ArrowUpRightIcon size={17} />
                   </a>
 
@@ -837,6 +839,20 @@ export default function App() {
                       Chat on WhatsApp
                     </span>
                     <span className="whatsapp-btn-num">+92 308 2428516</span>
+                  </a>
+
+                  <a
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="linkedin-link-btn"
+                    aria-label="Connect on LinkedIn"
+                  >
+                    <span className="linkedin-btn-left">
+                      <LinkedInIcon size={20} />
+                      Connect on LinkedIn
+                    </span>
+                    <ArrowUpRightIcon size={16} />
                   </a>
                 </SpotlightCard>
 
@@ -1004,6 +1020,9 @@ export default function App() {
             <a href={UPWORK_PROFILE_URL} target="_blank" rel="noreferrer">
               Upwork Profile
             </a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
           </div>
 
           <div className="footer-copy">
@@ -1029,6 +1048,18 @@ export default function App() {
       >
         <WhatsAppIcon size={28} />
         <span className="whatsapp-fab-ping" aria-hidden="true" />
+      </a>
+
+      {/* Floating LinkedIn Bubble */}
+      <a
+        href={LINKEDIN_URL}
+        target="_blank"
+        rel="noreferrer"
+        className="linkedin-fab"
+        aria-label="Connect with Mohsin on LinkedIn"
+        title="Connect on LinkedIn"
+      >
+        <LinkedInIcon size={26} />
       </a>
     </>
   )
