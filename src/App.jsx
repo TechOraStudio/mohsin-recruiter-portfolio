@@ -32,6 +32,7 @@ import {
   SunIcon,
   TargetIcon,
   UserCheckIcon,
+  WhatsAppIcon,
 } from './components/Icons'
 import { AnimatedCounter, Reveal } from './components/MotionPrimitives'
 import MouseFollower from './components/MouseFollower'
@@ -70,6 +71,8 @@ const HERO_SPECIALTIES = [
 ]
 
 const UPWORK_PROFILE_URL = 'https://www.upwork.com/freelancers/~0120552d1de4c09f0e'
+const WHATSAPP_NUMBER = '923082428516'
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20Mohsin%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.`
 
 export default function App() {
   const [theme, setTheme] = useState('dark')
@@ -821,6 +824,20 @@ export default function App() {
                     <span>View Verified Upwork Profile (89% JSS)</span>
                     <ArrowUpRightIcon size={17} />
                   </a>
+
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="whatsapp-link-btn"
+                    aria-label="Chat on WhatsApp"
+                  >
+                    <span className="whatsapp-btn-left">
+                      <WhatsAppIcon size={20} />
+                      Chat on WhatsApp
+                    </span>
+                    <span className="whatsapp-btn-num">+92 308 2428516</span>
+                  </a>
                 </SpotlightCard>
 
                 {/* Right Form Card */}
@@ -1000,6 +1017,19 @@ export default function App() {
         onClose={() => setSelectedCaseStudy(null)}
         onInquire={(presetType) => scrollToContact(presetType)}
       />
+
+      {/* Floating WhatsApp Bubble */}
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noreferrer"
+        className="whatsapp-fab"
+        aria-label="Contact Mohsin on WhatsApp"
+        title="Chat on WhatsApp — +92 308 2428516"
+      >
+        <WhatsAppIcon size={28} />
+        <span className="whatsapp-fab-ping" aria-hidden="true" />
+      </a>
     </>
   )
 }
