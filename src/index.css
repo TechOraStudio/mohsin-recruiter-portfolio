@@ -3018,3 +3018,134 @@ p {
 [data-theme='light'] .contact-info-card .upwork-link-btn:hover {
   background: #ccfbf1;
 }
+
+/* =========================================================
+   Mobile Responsiveness & Sticky Navbar Hardening
+   ========================================================= */
+.bento-grid-12 > *,
+.services-grid > *,
+.cases-grid > *,
+.credentials-grid > *,
+.reviews-grid > *,
+.contact-grid > *,
+.form-grid > *,
+.inquiry-pills > *,
+.field {
+  min-width: 0;
+}
+
+.nav-brand-group {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nav-brand {
+  min-width: 0;
+}
+
+.nav-brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-actions {
+  flex-shrink: 0;
+}
+
+/* Stronger opaque glass backdrop so scrolling text never bleeds through */
+[data-theme='dark'] .navbar {
+  background: rgba(11, 17, 32, 0.9);
+}
+
+[data-theme='dark'] .navbar.is-scrolled {
+  background: rgba(9, 14, 28, 0.96);
+}
+
+[data-theme='light'] .navbar {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='light'] .navbar.is-scrolled {
+  background: rgba(255, 255, 255, 0.97);
+}
+
+@media (max-width: 600px) {
+  .navbar-wrap {
+    padding-inline: 12px;
+    top: 8px;
+  }
+
+  .navbar {
+    padding: 8px 10px 8px 10px;
+    gap: 10px;
+  }
+
+  .nav-cta-sm {
+    display: none;
+  }
+
+  .status-pill {
+    display: none;
+  }
+
+  .container {
+    padding-inline: 14px;
+  }
+
+  .section {
+    padding-block: 36px;
+  }
+
+  .section-hero {
+    padding-top: 18px;
+    padding-bottom: 32px;
+  }
+
+  .hero-main-card,
+  .contact-info-card,
+  .contact-form-card,
+  .service-card,
+  .case-card,
+  .review-card {
+    padding: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 8vw, 2.5rem);
+  }
+
+  .hero-live-ticker {
+    max-width: 100%;
+    flex-wrap: wrap;
+    border-radius: 14px;
+    gap: 6px;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+
+  .hero-portrait-card {
+    min-height: 340px;
+  }
+
+  .portrait-frame {
+    min-height: 320px;
+  }
+
+  .inquiry-pill-btn {
+    white-space: normal;
+    line-height: 1.35;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
