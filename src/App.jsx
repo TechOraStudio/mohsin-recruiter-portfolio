@@ -373,7 +373,7 @@ export default function App() {
                 <div>
                   <div className="stat-value-row">
                     <div className="stat-value">
-                      <AnimatedCounter end={50} prefix="$" suffix="K+" duration={1050} />
+                      <AnimatedCounter end={17} prefix="$" suffix="K+" duration={1050} />
                     </div>
                     <MiniSparklineSvg />
                   </div>
@@ -423,17 +423,20 @@ export default function App() {
               <SpotlightCard className="stat-tile stat-tile-stack">
                 <div className="stat-top">
                   <span className="stat-icon-box">
-                    <LayersIcon size={18} />
+                    <BuildingIcon size={18} />
                   </span>
-                  <span className="stat-badge">Core Stack</span>
+                  <span className="stat-badge">Local Work</span>
                 </div>
                 <div>
-                  <div className="stack-chips">
-                    <span className="stack-chip stack-chip-dot">LinkedIn Recruiter</span>
-                    <span className="stack-chip stack-chip-dot">Boolean Search</span>
-                    <span className="stack-chip stack-chip-dot">AI CV Scoring</span>
-                    <span className="stack-chip stack-chip-dot">ATS Pipelines</span>
+                  <div className="stat-value-row">
+                    <div className="stat-value">
+                      <AnimatedCounter end={20} prefix="$" suffix="K+" duration={1050} />
+                    </div>
+                    <MiniSparklineSvg />
                   </div>
+                  <p className="stat-label">
+                    Earnings from <strong>local recruitment, staffing &amp; operations</strong> engagements.
+                  </p>
                 </div>
               </SpotlightCard>
             </div>

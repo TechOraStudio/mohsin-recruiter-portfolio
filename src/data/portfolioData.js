@@ -293,7 +293,7 @@ export const CASE_STUDIES = [
 export const PROFESSIONAL_EXPERIENCE = [
   {
     title: 'Technical Recruiter',
-    meta: 'Recruiting Simple • Mar 2023 – Present',
+    meta: 'Recruiting Simple • Local & Remote • Mar 2023 – Present',
   },
   {
     title: 'Technical & Healthcare Recruiter',
@@ -301,7 +301,7 @@ export const PROFESSIONAL_EXPERIENCE = [
   },
   {
     title: 'Reverse Recruiter',
-    meta: 'CarerPK Recruitment Agency • Mar 2024 – Apr 2025',
+    meta: 'CarerPK Recruitment Agency • Local Career Services • Mar 2024 – Apr 2025',
   },
   {
     title: 'Full-Cycle Recruiter',
@@ -309,11 +309,11 @@ export const PROFESSIONAL_EXPERIENCE = [
   },
   {
     title: 'Recruitment Specialist',
-    meta: 'Al Hadi Placement Services • Apr 2023 – Mar 2024',
+    meta: 'Al Hadi Placement Services • Local Placement • Apr 2023 – Mar 2024',
   },
   {
     title: 'Operations Manager',
-    meta: 'Star International Recruiting Agency',
+    meta: 'Star International Recruiting Agency • Local Operations',
   },
 ]
 
