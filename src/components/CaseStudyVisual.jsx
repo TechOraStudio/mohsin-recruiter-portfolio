@@ -64,6 +64,67 @@ export function CaseStudyVisual({ studyId }) {
     )
   }
 
+  if (studyId === 'placement-coordinator-staffing') {
+    const stages = [
+      { label: 'Brief', count: '01', pct: 100 },
+      { label: 'Sourced', count: '12+', pct: 82 },
+      { label: 'Screened', count: '06', pct: 64 },
+      { label: 'Placed', count: 'Ready', pct: 48 },
+    ]
+    return (
+      <div className="case-visual-box" aria-hidden="true">
+        <div className="case-visual-head">
+          <span className="case-visual-dot-group">
+            <span /><span /><span />
+          </span>
+          <span className="case-visual-tag">Domestic Staffing Pipeline</span>
+        </div>
+        <div className="case-funnel-grid">
+          {stages.map((stage) => (
+            <div key={stage.label} className="case-funnel-col">
+              <div className="case-funnel-bar-wrap">
+                <div className="case-funnel-bar" style={{ height: `${stage.pct}%` }} />
+              </div>
+              <div className="case-funnel-count">{stage.count}</div>
+              <div className="case-funnel-label">{stage.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  if (studyId === 'employer-branding-hiring') {
+    const candidates = [
+      { label: 'Employer Brand Reach', score: 94 },
+      { label: 'Application Volume', score: 88 },
+      { label: 'Role Relevance', score: 91 },
+    ]
+    return (
+      <div className="case-visual-box" aria-hidden="true">
+        <div className="case-visual-head">
+          <span className="case-visual-dot-group">
+            <span /><span /><span />
+          </span>
+          <span className="case-visual-tag">Recruitment Campaign</span>
+        </div>
+        <div className="case-score-list">
+          {candidates.map((row) => (
+            <div key={row.label} className="case-score-row">
+              <div className="case-score-meta">
+                <span>{row.label}</span>
+                <strong>{row.score}%</strong>
+              </div>
+              <div className="case-score-track">
+                <div className="case-score-fill" style={{ width: `${row.score}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="case-visual-box" aria-hidden="true">
       <div className="case-visual-head">

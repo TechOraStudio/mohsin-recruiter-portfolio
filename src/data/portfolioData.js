@@ -39,6 +39,45 @@ export const SERVICES_DATA = {
       ],
       icon: 'cpu',
     },
+    {
+      id: 'recruitment-operations',
+      tag: 'Hiring Operations',
+      title: 'Recruitment Operations & Process',
+      description:
+        'Build a consistent, measurable hiring operation from role intake and interview planning to ATS hygiene, funnel reporting, and offer execution.',
+      points: [
+        'Recruitment workflows, scorecards, and KPI dashboards',
+        'Interview coordination and stakeholder communication',
+        'Process improvements that reduce time-to-fill and drop-off',
+      ],
+      icon: 'layers',
+    },
+    {
+      id: 'international-hiring',
+      tag: 'US, UK & Global Markets',
+      title: 'International & Remote Hiring',
+      description:
+        'Recruitment support for companies hiring across the US, UK, Europe, GCC, and remote global markets, with role-specific sourcing and local talent understanding.',
+      points: [
+        'US and UK technical, healthcare, operations & business hiring',
+        'GCC and international talent outreach and market mapping',
+        'Time-zone-ready interview coordination and candidate pipelines',
+      ],
+      icon: 'building',
+    },
+    {
+      id: 'diversity-volume-hiring',
+      tag: 'Scale & Inclusion',
+      title: 'Volume & Diversity Hiring',
+      description:
+        'Scalable hiring campaigns for growing teams, staffing agencies, and organizations seeking stronger diversity, quality, and pipeline consistency.',
+      points: [
+        'High-volume sourcing and structured candidate screening',
+        'Diversity-led talent outreach and inclusive role branding',
+        'Pipeline reporting for hiring managers and agency leaders',
+      ],
+      icon: 'users',
+    },
   ],
   seekers: [
     {
@@ -79,6 +118,45 @@ export const SERVICES_DATA = {
         'Compensation benchmarking & offer negotiation strategy',
       ],
       icon: 'messageSquare',
+    },
+    {
+      id: 'career-positioning',
+      tag: 'Career Strategy',
+      title: 'Career Positioning & Market Fit',
+      description:
+        'Clarify your strongest target roles, market value, and career story with practical recruiter insight and a focused job-search plan.',
+      points: [
+        'Target-role, industry, and compensation positioning',
+        'Recruiter-led career narrative and story development',
+        'A prioritized 30-day application and networking plan',
+      ],
+      icon: 'target',
+    },
+    {
+      id: 'application-support',
+      tag: 'Application Quality',
+      title: 'Application & Referral Support',
+      description:
+        'Improve application quality and build stronger referral pathways through tailored submissions, follow-ups, and professional networking support.',
+      points: [
+        'Tailored applications for priority US, UK & global roles',
+        'Referral and warm-introduction outreach strategies',
+        'Weekly application and recruiter-response tracking',
+      ],
+      icon: 'fileText',
+    },
+    {
+      id: 'global-career-plan',
+      tag: 'International Career Growth',
+      title: 'Global Job Search Strategy',
+      description:
+        'Create a market-specific plan for professionals targeting competitive remote or international opportunities across technical, healthcare, and operations roles.',
+      points: [
+        'US, UK, Europe & GCC market targeting',
+        'Country and role-specific resume positioning',
+        'Compensation, relocation, and remote-work guidance',
+      ],
+      icon: 'search',
     },
   ],
 }
@@ -146,6 +224,96 @@ export const CASE_STUDIES = [
       { value: '0–4 hrs', label: 'Avg. client response window' },
     ],
     tools: ['Reverse Recruiting Playbook', 'LinkedIn SEO', 'ATS Pipeline Management', 'Interview Scorecards'],
+  },
+  {
+    id: 'technical-remote-pipelines',
+    category: 'Remote Technical Recruiting',
+    title: 'Remote Technical Team & Niche Role Staffing',
+    summary:
+      'Full-cycle sourcing and placement for software, data, cloud, engineering, and technical specialist roles across competitive remote markets.',
+    metricValue: '40% Lift',
+    metricLabel: 'Qualified Pipeline Growth',
+    challenge:
+      'Remote technical teams needed highly relevant candidates quickly but faced low response rates, large applicant pools, and limited access to passive specialists.',
+    approach:
+      'Used LinkedIn Recruiter, GitHub, Boolean and X-Ray search, referral networks, and targeted talent campaigns. Combined technical screening with structured funnel tracking and hiring-manager alignment.',
+    result:
+      'Built stronger passive-talent pipelines, improved qualified candidate coverage by 40%, reduced hiring friction, and supported technical teams with interview-ready shortlists.',
+    metrics: [
+      { value: '40%', label: 'Qualified pipeline increase' },
+      { value: '25%', label: 'Time-to-hire improvement' },
+      { value: '30%', label: 'Higher diversity sourcing impact' },
+    ],
+    tools: ['LinkedIn Recruiter', 'GitHub', 'Boolean Search', 'Greenhouse & Workday'],
+  },
+  {
+    id: 'placement-coordinator-staffing',
+    category: 'Domestic Staffing',
+    title: 'Placement Coordination for Domestic Staffing',
+    summary:
+      'End-to-end placement coordination for a domestic staffing firm, from nanny candidate sourcing and screening through interviews, offer coordination, and onboarding.',
+    metricValue: 'Fast Placement',
+    metricLabel: 'Candidate-to-Interview Speed',
+    challenge:
+      'The staffing client needed dependable, pre-screened placement candidates while maintaining quick response times, clear family requirements, and a positive candidate experience.',
+    approach:
+      'Defined role requirements, sourced qualified candidates, reviewed resumes and availability, conducted pre-screen calls, and coordinated interviews and placement follow-ups in an organized ATS-style pipeline.',
+    result:
+      'Improved coordination between the staffing firm and shortlisted candidates, shortened the screening-to-interview stage, and delivered better-fit placements with consistent communication.',
+    metrics: [
+      { value: 'Nanny', label: 'Domestic staffing specialization' },
+      { value: 'Pre-Screened', label: 'Candidate quality control' },
+      { value: 'End-to-End', label: 'Placement coordination' },
+    ],
+    tools: ['Candidate Screening', 'Interview Coordination', 'Applicant Tracking', 'Client Communication'],
+  },
+  {
+    id: 'employer-branding-hiring',
+    category: 'Recruitment Marketing',
+    title: 'Employer Branding & Application Growth',
+    summary:
+      'A targeted recruitment marketing and employer-branding campaign designed to improve application volume, candidate relevance, and hiring-funnel conversion.',
+    metricValue: '35% Growth',
+    metricLabel: 'Job Application Lift',
+    challenge:
+      'Hiring teams needed stronger applicant volume and better-role relevance across competitive markets, while job posts were not consistently attracting the intended talent audience.',
+    approach:
+      'Optimized job descriptions and job-board positioning, developed targeted outreach messaging, and launched multi-platform employer-branding campaigns aligned with role requirements and company identity.',
+    result:
+      'Improved application activity by 35%, strengthened candidate-role alignment, and gave hiring stakeholders a more consistent, measurable recruitment campaign.',
+    metrics: [
+      { value: '35%', label: 'Increase in application rates' },
+      { value: 'Multi-Channel', label: 'Targeted recruitment outreach' },
+      { value: 'Role-Aligned', label: 'Higher candidate relevance' },
+    ],
+    tools: ['Employer Branding', 'Job Posting Optimization', 'Recruitment Marketing', 'Hiring Analytics'],
+  },
+]
+
+export const PROFESSIONAL_EXPERIENCE = [
+  {
+    title: 'Technical Recruiter',
+    meta: 'Recruiting Simple • Mar 2023 – Present',
+  },
+  {
+    title: 'Technical & Healthcare Recruiter',
+    meta: 'Twenty80 • Dec 2024 – Feb 2026',
+  },
+  {
+    title: 'Reverse Recruiter',
+    meta: 'CarerPK Recruitment Agency • Mar 2024 – Apr 2025',
+  },
+  {
+    title: 'Full-Cycle Recruiter',
+    meta: 'ConsultingWhiz LLC • Jun 2023 – Nov 2023',
+  },
+  {
+    title: 'Recruitment Specialist',
+    meta: 'Al Hadi Placement Services • Apr 2023 – Mar 2024',
+  },
+  {
+    title: 'Operations Manager',
+    meta: 'Star International Recruiting Agency',
   },
 ]
 
@@ -229,6 +397,33 @@ export const TESTIMONIALS = [
     quote:
       'Excellent performance on the Talent Acquisition project. The shortlisted candidates were highly relevant, well-screened, and delivered with great attention to detail and clear communication throughout.',
     endorsed: ['Clear Communicator', 'Detail Oriented'],
+  },
+  {
+    id: 'review-sourcing',
+    project: 'LinkedIn Talent Sourcer',
+    category: 'LinkedIn Sourcing & Candidate Research',
+    rating: '5.0',
+    quote:
+      'Great work by Mohsin. Professional, reliable, and delivered quality results on time. Highly recommended.',
+    endorsed: ['Reliable', 'Committed to Quality'],
+  },
+  {
+    id: 'review-career',
+    project: 'Career Placement Specialist',
+    category: 'Career Coaching & Placement',
+    rating: '5.0',
+    quote:
+      'Great work - strong sourcing quality, clear communication, and on-time delivery.',
+    endorsed: ['Clear Communicator', 'Detail Oriented'],
+  },
+  {
+    id: 'review-technical',
+    project: 'Technical Recruiter – Candidate Sourcing',
+    category: 'Technical Talent Sourcing',
+    rating: '5.0',
+    quote:
+      'Excellent sourcing skills. Sent relevant candidates with a solid technical background.',
+    endorsed: ['Professional', 'Solution Oriented'],
   },
 ]
 

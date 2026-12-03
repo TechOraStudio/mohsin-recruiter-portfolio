@@ -25,7 +25,6 @@ import {
   MessageSquareIcon,
   MoonIcon,
   SearchIcon,
-  SendIcon,
   ShieldCheckIcon,
   SparklesIcon,
   StarIcon,
@@ -42,6 +41,7 @@ import {
   CASE_STUDIES,
   EDUCATION_CREDENTIALS,
   ENDORSEMENTS,
+  PROFESSIONAL_EXPERIENCE,
   RECRUITER_CREDENTIALS,
   SERVICES_DATA,
   TESTIMONIALS,
@@ -55,6 +55,9 @@ const SERVICE_ICONS = {
   fileText: FileTextIcon,
   target: TargetIcon,
   messageSquare: MessageSquareIcon,
+  layers: LayersIcon,
+  building: BuildingIcon,
+  users: UserCheckIcon,
 }
 
 const NAV_SECTIONS = [
@@ -85,15 +88,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeServiceTab, setActiveServiceTab] = useState('companies')
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null)
-
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    inquiryType: 'hiring',
-    message: '',
-  })
-  const [formError, setFormError] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+  const [contactPopupOpen, setContactPopupOpen] = useState(false)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -131,36 +126,27 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollToContact = (presetType) => {
-    if (presetType) {
-      setFormData((prev) => ({ ...prev, inquiryType: presetType }))
-      setSubmitted(false)
+  useEffect(() => {
+    if (!contactPopupOpen) return undefined
+
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setContactPopupOpen(false)
     }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [contactPopupOpen])
+
+  const scrollToContact = () => {
     setMobileMenuOpen(false)
     const el = document.getElementById('contact')
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' })
     }
-  }
-
-  const handleSubmit = (event) => {
-    event.preventDefault()
-    if (!formData.name.trim()) {
-      setFormError('Please enter your name.')
-      return
-    }
-    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      setFormError('Please enter a valid email address.')
-      return
-    }
-    if (formData.message.trim().length < 10) {
-      setFormError(
-        'Please share a brief note about your hiring need or target role (at least 10 characters).',
-      )
-      return
-    }
-    setFormError('')
-    setSubmitted(true)
   }
 
   const currentServices = SERVICES_DATA[activeServiceTab]
@@ -222,7 +208,7 @@ export default function App() {
             <button
               type="button"
               className="btn btn-primary nav-cta-sm"
-              onClick={() => scrollToContact()}
+              onClick={() => setContactPopupOpen(true)}
             >
               Book a Call
               <ArrowUpRightIcon size={14} />
@@ -254,7 +240,10 @@ export default function App() {
             type="button"
             className="btn btn-teal"
             style={{ marginTop: '6px', width: '100%' }}
-            onClick={() => scrollToContact()}
+            onClick={() => {
+              setMobileMenuOpen(false)
+              setContactPopupOpen(true)
+            }}
           >
             Book a Call
             <ArrowRightIcon size={15} />
@@ -384,7 +373,7 @@ export default function App() {
                 <div>
                   <div className="stat-value-row">
                     <div className="stat-value">
-                      <AnimatedCounter end={10} prefix="$" suffix="K+" duration={1050} />
+                      <AnimatedCounter end={50} prefix="$" suffix="K+" duration={1050} />
                     </div>
                     <MiniSparklineSvg />
                   </div>
@@ -668,6 +657,23 @@ export default function App() {
                     </ul>
                   </div>
 
+                  <div className="cred-card">
+                    <div className="cred-head">
+                      <span className="cred-icon">
+                        <BriefcaseIcon size={18} />
+                      </span>
+                      <h3 className="cred-title">Professional Experience</h3>
+                    </div>
+                    <ul className="cred-list">
+                      {PROFESSIONAL_EXPERIENCE.map((item) => (
+                        <li key={item.title}>
+                          <div className="cred-item-title">{item.title}</div>
+                          <div className="cred-item-meta">{item.meta}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
                   <div className="cred-card is-tools">
                     <div className="cred-head">
                       <span className="cred-icon">
@@ -856,137 +862,6 @@ export default function App() {
                   </a>
                 </SpotlightCard>
 
-                {/* Right Form Card */}
-                <SpotlightCard className="contact-form-card">
-                  {submitted ? (
-                    <div className="form-success-box" role="status" aria-live="polite">
-                      <span className="success-icon-circle">
-                        <CheckIcon size={24} />
-                      </span>
-                      <h3 style={{ fontSize: '1.35rem', fontWeight: 800 }}>
-                        Inquiry Received, {formData.name.split(' ')[0]}!
-                      </h3>
-                      <p style={{ fontSize: '15px', color: '#475569', maxWidth: '46ch' }}>
-                        Thank you for reaching out regarding{' '}
-                        <strong>
-                          {formData.inquiryType === 'hiring'
-                            ? 'Hiring & Talent Acquisition'
-                            : 'Reverse Recruiting & Career Support'}
-                        </strong>
-                        . Mohsin typically replies within 0–4 hours to confirm a call slot.
-                      </p>
-                      <button
-                        type="button"
-                        className="btn btn-secondary"
-                        style={{ marginTop: '6px' }}
-                        onClick={() => {
-                          setSubmitted(false)
-                          setFormData({
-                            name: '',
-                            email: '',
-                            inquiryType: formData.inquiryType,
-                            message: '',
-                          })
-                        }}
-                      >
-                        Send Another Inquiry
-                      </button>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSubmit} noValidate>
-                      <div style={{ marginBottom: '20px' }}>
-                        <h3 style={{ fontSize: '1.35rem', fontWeight: 800 }}>
-                          Book a Discovery Call
-                        </h3>
-                        <p style={{ marginTop: '4px', fontSize: '14.5px', color: '#64748b' }}>
-                          Select your track and drop a short brief below.
-                        </p>
-                      </div>
-
-                      <div className="form-grid">
-                        <div className="field">
-                          <label htmlFor="contact-name">Full Name</label>
-                          <input
-                            id="contact-name"
-                            type="text"
-                            placeholder="Alex Morgan"
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            required
-                          />
-                        </div>
-
-                        <div className="field">
-                          <label htmlFor="contact-email">Work or Personal Email</label>
-                          <input
-                            id="contact-email"
-                            type="email"
-                            placeholder="alex@company.com"
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            required
-                          />
-                        </div>
-
-                        <div className="field is-full">
-                          <label>Inquiry Type</label>
-                          <div className="inquiry-pills" role="group" aria-label="Inquiry type">
-                            <button
-                              type="button"
-                              className={`inquiry-pill-btn ${
-                                formData.inquiryType === 'hiring' ? 'is-selected' : ''
-                              }`}
-                              onClick={() => setFormData({ ...formData, inquiryType: 'hiring' })}
-                            >
-                              <BuildingIcon size={16} />
-                              Hiring for My Team
-                            </button>
-                            <button
-                              type="button"
-                              className={`inquiry-pill-btn ${
-                                formData.inquiryType === 'reverse' ? 'is-selected' : ''
-                              }`}
-                              onClick={() => setFormData({ ...formData, inquiryType: 'reverse' })}
-                            >
-                              <UserCheckIcon size={16} />
-                              Reverse Recruiting (Job Seeker)
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="field is-full">
-                          <label htmlFor="contact-message">Project Details or Target Roles</label>
-                          <textarea
-                            id="contact-message"
-                            placeholder={
-                              formData.inquiryType === 'hiring'
-                                ? 'Tell me about the roles you are hiring for (e.g., Senior Software Engineer, Healthcare, Operations), timeline, and location...'
-                                : 'Share your target job titles, industry, and where you want help (Resume/LinkedIn, Outreach, Interview Prep)...'
-                            }
-                            value={formData.message}
-                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            required
-                          />
-                        </div>
-
-                        {formError && (
-                          <div className="field is-full">
-                            <span className="form-error" role="alert">
-                              {formError}
-                            </span>
-                          </div>
-                        )}
-
-                        <div className="field is-full" style={{ marginTop: '4px' }}>
-                          <button type="submit" className="btn btn-teal" style={{ width: '100%' }}>
-                            Send Inquiry &amp; Request Call
-                            <SendIcon size={15} />
-                          </button>
-                        </div>
-                      </div>
-                    </form>
-                  )}
-                </SpotlightCard>
               </div>
             </Reveal>
           </div>
@@ -1030,6 +905,76 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {contactPopupOpen && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="contact-popup-title"
+          onClick={() => setContactPopupOpen(false)}
+        >
+          <div className="contact-popup-panel" onClick={(event) => event.stopPropagation()}>
+            <div className="modal-header">
+              <div>
+                <span className="section-eyebrow">Choose a Channel</span>
+                <h3 id="contact-popup-title" className="contact-popup-title">
+                  Let’s Talk About Your Hiring or Career Goal
+                </h3>
+              </div>
+              <button
+                type="button"
+                className="modal-close-btn"
+                onClick={() => setContactPopupOpen(false)}
+                aria-label="Close contact options"
+              >
+                <CloseIcon size={18} />
+              </button>
+            </div>
+
+            <p className="contact-popup-copy">
+              Connect with Mohsin directly for project availability, recruitment support, or
+              reverse recruiting.
+            </p>
+
+            <div className="contact-popup-actions">
+              <a
+                href={UPWORK_PROFILE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-popup-action upwork"
+              >
+                <span>Upwork Profile</span>
+                <ArrowUpRightIcon size={17} />
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-popup-action whatsapp"
+              >
+                <span className="whatsapp-btn-left">
+                  <WhatsAppIcon size={20} />
+                  WhatsApp
+                </span>
+                <span className="contact-popup-number">+92 308 2428516</span>
+              </a>
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-popup-action linkedin"
+              >
+                <span className="linkedin-btn-left">
+                  <LinkedInIcon size={20} />
+                  LinkedIn
+                </span>
+                <ArrowUpRightIcon size={17} />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       <CaseStudyModal
         study={selectedCaseStudy}

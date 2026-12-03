@@ -1296,6 +1296,11 @@ p {
   gap: 16px;
 }
 
+.cred-card.is-tools {
+  grid-column: span 12;
+  min-height: 190px;
+}
+
 @media (max-width: 960px) {
   .cred-card {
     grid-column: span 6;
@@ -1508,7 +1513,7 @@ p {
 }
 
 .contact-info-card {
-  grid-column: span 5;
+  grid-column: span 12;
   padding: 32px;
   border-radius: var(--radius-xl);
   display: flex;
@@ -1758,6 +1763,93 @@ p {
   justify-content: center;
   padding: 20px;
   animation: fadeIn 0.2s ease;
+}
+
+.contact-popup-panel {
+  width: calc(100% - 32px);
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: var(--radius-xl);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 30px 70px -15px rgba(15, 23, 42, 0.35);
+  padding: 30px;
+  animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-popup-title {
+  margin-top: 10px;
+  max-width: 390px;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.contact-popup-copy {
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.contact-popup-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.contact-popup-action {
+  min-height: 58px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.contact-popup-action:hover {
+  transform: translateY(-2px);
+}
+
+.contact-popup-action.upwork {
+  background: #f0fdfa;
+  border-color: rgba(13, 148, 136, 0.28);
+  color: #0f766e;
+}
+
+.contact-popup-action.whatsapp {
+  background: #f0fdf4;
+  border-color: rgba(21, 128, 61, 0.26);
+  color: #15803d;
+}
+
+.contact-popup-action.linkedin {
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.26);
+  color: #1d4ed8;
+}
+
+.contact-popup-number {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+@media (max-width: 600px) {
+  .contact-popup-panel {
+    width: calc(100% - 24px);
+    padding: 22px;
+  }
+
+  .contact-popup-title {
+    font-size: 1.25rem;
+  }
 }
 
 @keyframes fadeIn {
@@ -2690,6 +2782,16 @@ p {
   background: #0f172a;
   border-color: rgba(148, 163, 184, 0.24);
   color: #f8fafc;
+}
+
+[data-theme='dark'] .contact-popup-panel {
+  background: #0f172a;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+}
+
+[data-theme='dark'] .contact-popup-copy {
+  color: #cbd5e1;
 }
 
 [data-theme='dark'] .modal-close-btn {
